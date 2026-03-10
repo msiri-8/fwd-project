@@ -1,0 +1,170 @@
+<!-- CO1: Internet Fundamentals, HTML Structure, Basic CSS Linking -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- CO1: HTML document metadata -->
+  <meta charset="UTF-8" />
+  <!-- CO5: SEO & responsive meta tag optimization -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LibraryOS — Login</title>
+
+  <!-- CO1: External CSS styling -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- CO2: Typography styling using Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+
+<!-- CO2: CSS styling classes used for layout and UI -->
+<body class="auth-page">
+
+  <!-- CO2: CSS animations and visual styling -->
+  <!-- Animated background orbs -->
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <!-- CO2: Layout container using CSS layout techniques -->
+  <div class="auth-wrapper">
+
+    <!-- CO1: HTML headings and paragraph content -->
+    <!-- Branding -->
+    <div class="brand">
+      <div class="brand-icon">📚</div>
+      <h1 class="brand-name">LibraryOS</h1>
+      <p class="brand-tagline">Smart Seat Reservation System</p>
+    </div>
+
+    <!-- CO2: Structured UI container -->
+    <!-- Card -->
+    <div class="auth-card">
+
+      <!-- CO4: JavaScript DOM interaction for tab switching -->
+      <!-- Tabs -->
+      <div class="tab-switcher">
+        <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+        <div class="tab-indicator" id="tabIndicator"></div>
+      </div>
+
+      <!-- CO2: HTML Forms and Input Handling -->
+      <!-- CO4: Event handling using JavaScript -->
+      <!-- Login Form -->
+      <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="loginUsername" placeholder="Enter your username" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </div>
+        </div>
+
+        <!-- CO4: Dynamic DOM error message display -->
+        <div class="error-msg" id="loginError"></div>
+
+        <!-- CO3: JavaScript function execution on submit -->
+        <button type="submit" class="btn-primary">
+          <span>Enter Library</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <!-- CO2: Advanced HTML form structure -->
+      <!-- CO4: Event handling with JavaScript -->
+      <!-- Signup Form -->
+      <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Username</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" id="regUsername" placeholder="Choose a username" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Student ID</label>
+            <div class="input-wrap">
+              <span class="input-icon">🪪</span>
+              <input type="text" id="regStudentId" placeholder="e.g. STU-2024-001" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- CO2: Form inputs and structured layout -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Cluster</label>
+            <div class="input-wrap">
+              <span class="input-icon">🏛️</span>
+              <select id="regCluster" required>
+                <option value="" disabled selected>Select cluster</option>
+                <option>Alpha</option>
+                <option>Beta</option>
+                <option>Gamma</option>
+                <option>Delta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Section</label>
+            <div class="input-wrap">
+              <span class="input-icon">📌</span>
+              <select id="regSection" required>
+                <option value="" disabled selected>Select section</option>
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+                <option>D</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- CO5: Advanced form validation using JavaScript -->
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="regPassword" placeholder="Create a strong password" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">✅</span>
+            <input type="password" id="regConfirm" placeholder="Re-enter password" required />
+          </div>
+        </div>
+
+        <!-- CO4: DOM error message handling -->
+        <div class="error-msg" id="signupError"></div>
+
+        <!-- CO3: JavaScript function triggered on submission -->
+        <button type="submit" class="btn-primary">
+          <span>Create Account</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- CO1: Basic HTML text content -->
+    <p class="footer-note">© 2024 LibraryOS · Smart Campus Solutions</p>
+  </div>
+
+  <!-- CO3 & CO4: JavaScript programming and DOM interaction -->
+  <script src="script.js"></script>
+
+</body>
+</html>

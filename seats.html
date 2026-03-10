@@ -1,0 +1,136 @@
+<!-- CO1: Internet fundamentals, HTML structure, basic CSS linking -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- CO1: Metadata and viewport -->
+  <meta charset="UTF-8" />
+  <!-- CO5: SEO & responsive meta tag optimization -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LibraryOS — Seat Reservation</title>
+
+  <!-- CO1: External CSS linking -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- CO2: Typography styling -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+
+<!-- CO2: Page layout class for CSS styling -->
+<body class="seats-page">
+
+  <!-- CO2: Background animation elements -->
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+
+  <!-- CO2: Header section layout -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="header-logo">📚</span>
+      <span class="header-brand">LibraryOS</span>
+    </div>
+    <div class="header-right">
+      <!-- CO4: DOM usage for dynamic username display -->
+      <div class="user-chip" id="userChip">
+        <span class="user-avatar">👤</span>
+        <span id="headerUsername">Guest</span>
+      </div>
+      <!-- CO4: JavaScript event handling -->
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- CO2: Main layout container using Flex/Grid -->
+  <main class="seats-main">
+    <!-- Left Panel: Controls -->
+    <aside class="control-panel">
+
+      <!-- CO2: Panel Section with headings and description -->
+      <div class="panel-section">
+        <h2 class="panel-title">Book a Seat</h2>
+        <p class="panel-sub">Select a time slot, pick your seat, then confirm.</p>
+      </div>
+
+      <!-- CO2: Time slot selection buttons -->
+      <div class="panel-section">
+        <h3 class="section-label">⏰ Time Slot</h3>
+        <div class="slot-grid">
+          <!-- CO4: Event handlers using JavaScript for selection -->
+          <button class="slot-btn" data-slot="8:00 AM – 10:00 AM" onclick="selectSlot(this)">8:00 AM – 10:00 AM</button>
+          <button class="slot-btn" data-slot="10:00 AM – 12:00 PM" onclick="selectSlot(this)">10:00 AM – 12:00 PM</button>
+          <button class="slot-btn" data-slot="12:00 PM – 2:00 PM" onclick="selectSlot(this)">12:00 PM – 2:00 PM</button>
+          <button class="slot-btn" data-slot="2:00 PM – 4:00 PM" onclick="selectSlot(this)">2:00 PM – 4:00 PM</button>
+        </div>
+      </div>
+
+      <!-- CO2: Legend for UI -->
+      <div class="panel-section">
+        <h3 class="section-label">🗺️ Legend</h3>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot available"></span>Available</div>
+          <div class="legend-item"><span class="legend-dot selected"></span>Selected</div>
+          <div class="legend-item"><span class="legend-dot booked"></span>Booked</div>
+        </div>
+      </div>
+
+      <!-- CO4: Selection summary using dynamic DOM elements -->
+      <div class="panel-section">
+        <h3 class="section-label">📋 Your Selection</h3>
+        <div class="summary-box">
+          <div class="summary-row">
+            <span class="summary-label">Slot</span>
+            <span class="summary-val" id="summarySlot">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Seat</span>
+            <span class="summary-val" id="summarySeat">—</span>
+          </div>
+        </div>
+        <!-- CO4: Button enables via JS only after selection -->
+        <button class="btn-book" id="bookBtn" onclick="bookSeat()" disabled>
+          Confirm Booking ✓
+        </button>
+      </div>
+
+      <!-- CO4: Display user's bookings dynamically -->
+      <div class="panel-section">
+        <h3 class="section-label">🎫 My Bookings</h3>
+        <div class="my-bookings" id="myBookings">
+          <p class="empty-note">No bookings yet.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CO2: Right Panel layout -->
+    <section class="seat-area">
+      <div class="area-header">
+        <h2 class="area-title">Library Floor Plan</h2>
+        <!-- CO4: Dynamic slot label updates -->
+        <p class="area-sub" id="slotLabel">Select a time slot to see availability</p>
+      </div>
+
+      <!-- CO2: Entrance indicator -->
+      <div class="entrance-bar">🚪 ENTRANCE</div>
+
+      <!-- CO4: Seats rendered dynamically by JavaScript -->
+      <div class="seat-floor" id="seatFloor">
+        <!-- Seats rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- CO5: Confirmation modal after booking -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="confirm-card">
+      <div class="confirm-icon">🎉</div>
+      <h2 class="confirm-title">Booking Confirmed!</h2>
+      <!-- CO4: Details updated dynamically -->
+      <div class="confirm-details" id="confirmDetails"></div>
+      <div class="confirm-badge">✅ Status: Confirmed</div>
+      <!-- CO4: Close modal event -->
+      <button class="btn-primary" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+
+  <!-- CO3 & CO4: JavaScript functions for interactivity -->
+  <script src="script.js"></script>
+</body>
+</html>
